@@ -117,7 +117,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="admin\.gitkeep" />
-    <None Include="ASIGH.Assistant.zip" />
     <None Include="documents\03-deployment-model.md" />
     <None Include="documents\ARQUITECTURA-UNIFICADA.md" />
     <None Include="CHANGELOG.md" />
