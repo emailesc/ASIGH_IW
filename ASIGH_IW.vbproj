@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9366AC1A-58EB-4A18-ABEA-F080BF7D127A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ASIGH_IW</RootNamespace>
+    <AssemblyName>ASIGH_IW</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>ASIGH_IW.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>ASIGH_IW.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.vb" />
+    <Compile Include="conversation\ConversationManager.vb" />
+    <Compile Include="conversation\DataQueryHandler.vb" />
+    <Compile Include="conversation\IntentClassifier.vb" />
+    <Compile Include="conversation\RAGHandler.vb" />
+    <Compile Include="conversation\ResponseFormatter.vb" />
+    <Compile Include="dataaccess\Executors\PermissionValidator.vb" />
+    <Compile Include="dataaccess\Executors\SafeQueryExecutor.vb" />
+    <Compile Include="dataaccess\QueryCatalog\QueryCatalogManager.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="rag\ExternalServices\ClaudeClient.vb" />
+    <Compile Include="rag\ExternalServices\QdrantClient.vb" />
+    <Compile Include="rag\ExternalServices\VoyageClient.vb" />
+    <Compile Include="rag\Ingestion\AspxIngestionEngine.vb" />
+    <Compile Include="rag\Ingestion\WordIngestionEngine.vb" />
+    <Compile Include="rag\Retrieval\ContextBuilder.vb" />
+    <Compile Include="rag\Retrieval\VectorSearchEngine.vb" />
+    <Compile Include="rce\Chunking\ChunkGenerator.vb" />
+    <Compile Include="rce\Configuration\AssistantConstants.vb" />
+    <Compile Include="rce\Configuration\ConfigManager.vb" />
+    <Compile Include="rce\Configuration\Logger.vb" />
+    <Compile Include="rce\Core\ConceptsCatalog.vb" />
+    <Compile Include="rce\Core\RCEValidator.vb" />
+    <Compile Include="rce\DocumentProcessing\AspxExtractor.vb" />
+    <Compile Include="rce\DocumentProcessing\DocumentStructure.vb" />
+    <Compile Include="rce\DocumentProcessing\IDocumentExtractor.vb" />
+    <Compile Include="rce\DocumentProcessing\WordExtractor.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="admin\.gitkeep" />
+    <None Include="ASIGH.Assistant.zip" />
+    <None Include="documents\03-deployment-model.md" />
+    <None Include="documents\ARQUITECTURA-UNIFICADA.md" />
+    <None Include="CHANGELOG.md" />
+    <None Include="documents\DECISIONES-Y-CHECKLIST.md" />
+    <None Include="documents\DIAGRAMAS-ARQUITECTURA.md" />
+    <None Include="README.md" />
+    <None Include="dataaccess\Catalogs\compras_queries.json" />
+    <None Include="dataaccess\Catalogs\finanzas_queries.json" />
+    <None Include="dataaccess\Catalogs\inventario_queries.json" />
+    <None Include="dataaccess\Catalogs\rrhh_queries.json" />
+    <None Include="dataaccess\Catalogs\ventas_queries.json" />
+    <None Include="data\.gitkeep" />
+    <None Include="logs\errors\.gitkeep" />
+    <None Include="logs\ingestion\.gitkeep" />
+    <None Include="logs\queries\.gitkeep" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Content Include=".gitattributes" />
+    <Content Include=".gitignore" />
+    <None Include="documents\utf8_kb_corrector.py" />
+    <Content Include="rce\Configuration\assistant.config.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="scripts\.gitkeep" />
+    <None Include="scripts\extract_word.py" />
+    <None Include="scripts\test_voyage_api.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ui\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="scripts\requirements.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.4</Version>
+    </PackageReference>
+    <PackageReference Include="System.Net.Http">
+      <Version>4.3.4</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

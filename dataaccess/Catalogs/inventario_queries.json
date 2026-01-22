@@ -1,0 +1,15 @@
+{
+  "area": "inventario",
+  "version": "1.0",
+  "description": "Catálogo de consultas predefinidas para el área de Inventario",
+  "queries": [
+    {
+      "key": "productos_bajo_stock",
+      "description": "Productos con stock por debajo del mínimo",
+      "sql": "SELECT NombreProducto, StockActual, StockMinimo FROM vw_Inventario WHERE ClienteId = @ClienteId AND StockActual < StockMinimo ORDER BY StockActual",
+      "parameters_required": ["ClienteId"],
+      "max_results": 100,
+      "required_role": "Usuario"
+    }
+  ]
+}

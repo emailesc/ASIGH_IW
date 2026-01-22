@@ -1,0 +1,15 @@
+{
+  "area": "compras",
+  "version": "1.0",
+  "description": "Catálogo de consultas predefinidas para el área de Compras",
+  "queries": [
+    {
+      "key": "compras_mes_actual",
+      "description": "Total de compras del mes actual",
+      "sql": "SELECT SUM(ImporteTotal) AS TotalCompras FROM vw_ComprasMensuales WHERE ClienteId = @ClienteId AND Mes = MONTH(GETDATE()) AND Ano = YEAR(GETDATE())",
+      "parameters_required": ["ClienteId"],
+      "max_results": 1,
+      "required_role": "Usuario"
+    }
+  ]
+}

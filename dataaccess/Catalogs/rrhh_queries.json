@@ -1,0 +1,15 @@
+{
+  "area": "rrhh",
+  "version": "1.0",
+  "description": "Catálogo de consultas predefinidas para el área de RRHH",
+  "queries": [
+    {
+      "key": "total_empleados",
+      "description": "Número total de empleados activos",
+      "sql": "SELECT COUNT(*) AS TotalEmpleados FROM vw_Empleados WHERE ClienteId = @ClienteId AND Estado = 'Activo'",
+      "parameters_required": ["ClienteId"],
+      "max_results": 1,
+      "required_role": "Usuario"
+    }
+  ]
+}

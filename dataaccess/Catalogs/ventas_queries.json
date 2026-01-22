@@ -1,0 +1,80 @@
+{
+  "$schema": "query-catalog-schema.json",
+  "area": "ventas",
+  "version": "1.0",
+  "last_updated": "2026-01-12",
+  "description": "Catálogo de consultas predefinidas para el área de Ventas",
+  
+  "queries": [
+    {
+      "key": "ventas_dia_actual",
+      "description": "Total de ventas del día de hoy",
+      "sql": "SELECT SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets, AVG(ImporteTotal) AS TicketMedio FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND Fecha = CAST(GETDATE() AS DATE)",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 1,
+      "required_role": "Usuario",
+      "category": "resumen_diario"
+    },
+    {
+      "key": "ventas_dia_anterior",
+      "description": "Total de ventas del día anterior",
+      "sql": "SELECT SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets, AVG(ImporteTotal) AS TicketMedio FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND Fecha = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 1,
+      "required_role": "Usuario",
+      "category": "resumen_diario"
+    },
+    {
+      "key": "ventas_mes_actual",
+      "description": "Ventas diarias del mes actual",
+      "sql": "SELECT Fecha, SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets, AVG(ImporteTotal) AS TicketMedio FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND YEAR(Fecha) = YEAR(GETDATE()) AND MONTH(Fecha) = MONTH(GETDATE()) GROUP BY Fecha ORDER BY Fecha",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 100,
+      "required_role": "Usuario",
+      "category": "resumen_mensual"
+    },
+    {
+      "key": "ventas_rango_fechas",
+      "description": "Ventas en un rango de fechas específico",
+      "sql": "SELECT Fecha, SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets, AVG(ImporteTotal) AS TicketMedio FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND Fecha BETWEEN @FechaInicio AND @FechaFin GROUP BY Fecha ORDER BY Fecha",
+      "parameters_required": ["ClienteId", "FechaInicio", "FechaFin"],
+      "parameters_optional": [],
+      "max_results": 365,
+      "required_role": "Usuario",
+      "category": "consulta_historica"
+    },
+    {
+      "key": "ventas_por_tipo",
+      "description": "Ventas del mes actual desglosadas por tipo de venta",
+      "sql": "SELECT TipoVenta, SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets, AVG(ImporteTotal) AS TicketMedio FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND YEAR(Fecha) = YEAR(GETDATE()) AND MONTH(Fecha) = MONTH(GETDATE()) GROUP BY TipoVenta ORDER BY TotalVentas DESC",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 10,
+      "required_role": "Usuario",
+      "category": "analisis"
+    },
+    {
+      "key": "comparativa_formas_pago",
+      "description": "Comparativa de formas de pago del día actual",
+      "sql": "SELECT SUM(ImporteEfectivo) AS TotalEfectivo, SUM(ImporteTarjeta) AS TotalTarjeta, SUM(ImporteTotal) AS Total, (SUM(ImporteEfectivo) * 100.0 / NULLIF(SUM(ImporteTotal), 0)) AS PorcentajeEfectivo FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND Fecha = CAST(GETDATE() AS DATE)",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 1,
+      "required_role": "Usuario",
+      "category": "analisis"
+    },
+    {
+      "key": "top_dias_ventas_mes",
+      "description": "Top 10 días con más ventas del mes actual",
+      "sql": "SELECT TOP 10 Fecha, SUM(ImporteTotal) AS TotalVentas, COUNT(*) AS NumTickets FROM vw_VentasDiarias WHERE ClienteId = @ClienteId AND YEAR(Fecha) = YEAR(GETDATE()) AND MONTH(Fecha) = MONTH(GETDATE()) GROUP BY Fecha ORDER BY TotalVentas DESC",
+      "parameters_required": ["ClienteId"],
+      "parameters_optional": [],
+      "max_results": 10,
+      "required_role": "Usuario",
+      "category": "ranking"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "area": "finanzas",
+  "version": "1.0",
+  "description": "Catálogo de consultas predefinidas para el área de Finanzas",
+  "queries": [
+    {
+      "key": "resumen_financiero_mes",
+      "description": "Resumen financiero del mes actual",
+      "sql": "SELECT SUM(Ingresos) AS TotalIngresos, SUM(Gastos) AS TotalGastos, SUM(Ingresos - Gastos) AS Beneficio FROM vw_ResumenFinanciero WHERE ClienteId = @ClienteId AND Mes = MONTH(GETDATE()) AND Ano = YEAR(GETDATE())",
+      "parameters_required": ["ClienteId"],
+      "max_results": 1,
+      "required_role": "Admin"
+    }
+  ]
+}
